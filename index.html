@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meera Jasmin G - Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+:root {
+    --primary-color: #1a3c6e;
+    --text-color: #2e2e2e;
+    --background-color: #f5f5f7;
+    --section-bg: #ffffff;
+    --shadow-color: rgba(120,120,130,0.15);
+}
+
+body.dark-mode {
+    --primary-color: #ffffff;
+    --text-color: #f5f5f5;
+    --background-color: #1f1f1f;
+    --section-bg: #2b2b2b;
+    --shadow-color: rgba(0,0,0,0.3);
+}
+
+html{scroll-behavior:smooth;}
+body{
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family:'Segoe UI',sans-serif;
+    line-height:1.6;
+    transition:0.3s ease;
+}
+.container{width:90%;max-width:1200px;margin:auto;}
+
+/* NAVBAR */
+.navbar{
+    background: var(--section-bg);
+    padding:18px 0;
+    box-shadow:0 2px 8px var(--shadow-color);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    transition:0.3s ease;
+}
+.nav-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-weight:700;
+    font-size:22px;
+    border:2px solid var(--primary-color);
+    padding:6px 12px;
+    letter-spacing:2px;
+    color: var(--primary-color);
+    cursor:pointer;
+    transition:0.3s ease;
+}
+.logo:hover{
+    background: var(--primary-color);
+    color: var(--section-bg);
+}
+
+/* Hamburger */
+.nav-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+}
+.nav-toggle span{
+    width:25px;
+    height:3px;
+    background:var(--primary-color);
+    border-radius:2px;
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+.nav-links a, .nav-links button{
+    text-decoration:none;
+    color:var(--primary-color);
+    font-weight:600;
+    position:relative;
+    padding:6px 12px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:var(--primary-color);
+    transition:0.3s ease;
+}
+.nav-links a:hover::after{
+    width:100%;
+}
+.theme-btn, .logout-btn{
+    padding:6px 12px;
+    border-radius:6px;
+    background: var(--primary-color);
+    color: var(--section-bg);
+}
+.theme-btn:hover, .logout-btn:hover{
+    opacity:0.8;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:70px 0;
+    flex-wrap:wrap;
+    gap:60px;
+}
+.hero-text{
+    flex:1;
+    min-width:280px;
+}
+.hero-text h1{font-size:40px;font-weight:700;margin-bottom:10px;color:var(--primary-color);}
+.hero-text h3{font-size:20px;font-weight:600;margin-bottom:20px;}
+.hero-text p{font-size:17px;font-style:italic;margin-bottom:15px;color:var(--text-color);max-width:650px;text-align:justify;}
+.hero img{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid var(--primary-color);
+    box-shadow:0 10px 25px var(--shadow-color);
+    transition:0.3s ease;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.buttons button, .buttons a{
+    padding:10px 22px;
+    border-radius:8px;
+    border:1px solid #cfcfcf;
+    background:linear-gradient(to bottom,#ffffff,#eaeaea);
+    box-shadow:0 4px 12px var(--shadow-color);
+    cursor:pointer;
+    transition:0.3s ease;
+    font-weight:600;
+    text-decoration:none;
+    color:#333;
+    text-align:center;
+}
+.buttons button:hover, .buttons a:hover{
+    box-shadow:0 8px 20px var(--shadow-color);
+    transform:translateY(-3px);
+}
+
+/* SECTION TITLES */
+.section-title{
+    position:relative;
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    margin:60px 0 30px;
+    color:var(--primary-color);
+}
+.section-title::before,.section-title::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:38%;
+    height:6px;
+    transform:translateY(-50%);
+    background:repeating-linear-gradient(to bottom,#dcdcdc,#dcdcdc 2px,transparent 2px,transparent 4px);
+}
+.section-title::before{left:0;}
+.section-title::after{right:0;}
+
+#skills, #projects, #certifications, #contact{
+    scroll-margin-top: 130px;
+}
+
+/* SKILLS */
+.skills{
+    display:flex;
+    flex-wrap: wrap;
+    gap:12px 15px;
+    justify-content:flex-start;
+    padding-left:0;
+}
+.skill-btn{
+    padding:10px 20px;
+    border-radius:8px;
+    border:1px solid #cfcfcf;
+    background: linear-gradient(to bottom,#ffffff,#eaeaea);
+    color:#000000;
+    font-size:15px;
+    font-style:italic;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(120,120,130,0.15);
+    transition:0.3s ease, transform 0.3s;
+    text-align:center;
+}
+.skill-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(120,120,130,0.25);
+}
+body.dark-mode .skill-btn{
+    background: linear-gradient(to bottom,#333333,#222222);
+    color:#ffffff;
+    border:1px solid #ffffff;
+}
+
+/* PROJECTS */
+.projects{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;}
+.project-card{
+    width:500px;padding:18px 25px;border-radius:12px;border:1px solid #dcdcdc;background:var(--section-bg);
+    box-shadow:0 8px 20px var(--shadow-color);transition:0.3s ease;
+}
+.project-card h4{font-size:20px;font-weight:700;margin-bottom:10px;color:var(--primary-color);}
+.project-card p{font-size:16px;font-style:italic;color:var(--text-color);}
+.project-card:hover{box-shadow:0 14px 30px var(--shadow-color);transform:translateY(-5px);}
+
+/* CONTACT */
+.contact{text-align:center;padding-bottom:50px;}
+.contact p{font-size:17px;font-style:italic;margin:12px 0;color:var(--text-color);}
+.contact-link{
+    text-decoration:none;color:var(--primary-color);font-weight:600;position:relative;transition:0.3s ease;
+}
+.contact-link i{margin-left:8px; transition:0.3s ease;}
+.contact-link:hover i{margin-left:12px;}
+
+.footer{text-align:center;padding:18px 0;background:var(--section-bg);color:var(--text-color);}
+
+/* MOBILE */
+@media(max-width:768px){
+    .nav-links{flex-direction:column;display:none;width:100%;background: var(--section-bg);position:absolute;top:60px;left:0;padding:15px 0;text-align:center;}
+    .nav-links.active{display:flex;}
+    .nav-toggle{display:flex;}
+    .hero{flex-direction:column;text-align:center;}
+    .hero img{width:180px;height:180px;}
+    .hero-text h1{font-size:28px;}
+    .buttons{flex-direction:column;width:100%;gap:10px;}
+    .buttons button, .buttons a{width:100%;}
+    .project-card{width:100%;}
+    .section-title::before,.section-title::after{width:25%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="container nav-content">
+        <div class="logo" onclick="scrollToTop()">MJ</div>
+        <div class="nav-toggle" onclick="toggleNav()"><span></span><span></span><span></span></div>
+        <div class="nav-links">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-btn" onclick="toggleTheme()">Theme</button>
+            <button class="logout-btn" onclick="logout()">⎋ Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="container hero">
+    <div class="hero-text">
+        <h1>Meera Jasmin G</h1>
+        <h3>B.Tech Information Technology</h3>
+        <p>Engineering student with strong foundations in frontend development. Experienced in building responsive web applications and integrating REST APIs.</p>
+        <p>Seeking an entry-level role to apply my skills in a growth-oriented organization, passionate about developing efficient and scalable web applications while contributing positively to the team.</p>
+        <div class="buttons">
+            <a href="MEERA_JASMIN.pdf" download>Download Resume</a>
+            <button>Contact</button>
+        </div>
+    </div>
+    <img src="img/profile.jpeg" alt="Profile Photo">
+</div>
+
+<div class="container" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills">
+        <span class="skill-btn">Python</span>
+        <span class="skill-btn">Java</span>
+        <span class="skill-btn">HTML</span>
+        <span class="skill-btn">CSS</span>
+        <span class="skill-btn">JavaScript</span>
+        <span class="skill-btn">APIs</span>
+        <span class="skill-btn">React.js</span>
+        <span class="skill-btn">MySQL</span>
+        <span class="skill-btn">MongoDB</span>
+    </div>
+</div>
+
+<div class="container" id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects">
+        <div class="project-card">
+            <h4>College Helpdesk Portal</h4>
+            <p>Web-based complaint reporting and tracking system.</p>
+        </div>
+        <div class="project-card">
+            <h4>GK Champs - Quiz Web App</h4>
+            <p>Interactive quiz application built using HTML, CSS and JavaScript.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="skills">
+        <span class="skill-btn"> Data Science for Beginners </span>
+        <span class="skill-btn">Oracle Cloud Infrastructure: Generative AI </span>
+        <span class="skill-btn">Honours Diploma in Full Stack Development (HDFD) </span>
+        <span class="skill-btn">MS Office (DMO) </span>
+    </div>
+</div>
+
+<div class="container" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact">
+        <p> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=meerajasmin1701@gmail.com" target="_blank" class="contact-link">Email Me <i class="fas fa-envelope"></i></a></p>
+        <p> <a href="https://linkedin.com/in/meera-jasmin" target="_blank" class="contact-link">LinkedIn <i class="fab fa-linkedin"></i></a></p>
+        <p> <a href="https://github.com/meerajasmin" target="_blank" class="contact-link">GitHub <i class="fab fa-github"></i></a></p>
+        <p>📍 Chittoor</p>
+    </div>
+</div>
+
+<div class="footer">© 2026 Meera Jasmin G</div>
+
+<script>
+function toggleNav(){document.querySelector('.nav-links').classList.toggle('active');}
+function scrollToTop(){window.scrollTo({top:0, behavior:'smooth'});}
+function toggleTheme(){document.body.classList.toggle('dark-mode');}
+function logout(){alert("You clicked logout!");}
+</script>
+
+</body>
+</html>
